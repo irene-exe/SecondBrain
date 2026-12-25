@@ -1,1 +1,1 @@
-# Second-Brain
+# SecondBrain
