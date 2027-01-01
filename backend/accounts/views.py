@@ -1,14 +1,13 @@
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, login, logout, authenticate
 from django.http import JsonResponse
-from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
 
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 
 from .models import *
-
-# Create your views here.
 
 @ensure_csrf_cookie
 def csrf(request):
@@ -19,7 +18,9 @@ def Home(request):
     return Response({"message": "home page endpoint  "})
 
 
+@csrf_protect
 @api_view(["POST"])
+@permission_classes([AllowAny])
 def RegisterView(request):
     first_name = request.data.get("first_name")
     last_name = request.data.get("last_name")
@@ -51,8 +52,41 @@ def RegisterView(request):
         status=status.HTTP_201_CREATED
     )
 
+@csrf_protect
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def LoginView(request):
+    username = request.data.get("username")
+    password = request.data.get("password")
+
+    user = authenticate(request, username=username, password=password)
+
+    if user is None:
+        return Response({"error": "Invalid username or password."}, status=400)
+
+    login(request, user)
+    return Response({"message": "Login successful.",
+                     "user": user.id,
+                     "first_name": user.first_name,
+                     "last_name": user.last_name,
+                     "email": user.email}, 
+                     status=200)
 
 
 @api_view(["POST"])
-def LoginView(request):
-    return Response({"message": "Login endpoint"})
+@permission_classes([IsAuthenticated])
+def LogoutView(request):
+    logout(request)
+    return Response({"message": "Logout successful."}, status=200)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def UserProfileView(request):
+    user = request.user
+    return Response({
+        "user": user.id,
+        "first_name": user.first_name,
+        "last_name": user.last_name,
+        "email": user.email
+    }, status=200)

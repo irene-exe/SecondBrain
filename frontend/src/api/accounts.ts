@@ -1,5 +1,15 @@
 // this files communicates with the backend api and handles http requests related to user accounts
 
+<<<<<<< HEAD
+=======
+export type UserProfile = {
+    user: number;
+    first_name: string;
+    last_name: string;
+    email: string;
+};
+
+>>>>>>> 6a0bcde (authentication finished)
 function getCSRFToken() {
     return document.cookie
         .split("; ")
@@ -36,6 +46,43 @@ export async function fetch_home() {
     return { message: data.message };
 }
 
+<<<<<<< HEAD
+=======
+export async function fetch_profile(): Promise<UserProfile> {
+    const response = await fetch("/api/accounts/profile/");
+
+    if (!response.ok) {
+        if (response.status === 401 || response.status === 403) {
+            throw new Error("Sign in to view your profile.");
+        }
+        throw new Error(`Unable to load your profile (HTTP ${response.status}).`);
+    }
+
+    const data: unknown = await response.json();
+    if (
+        data === null ||
+        typeof data !== "object" ||
+        !("user" in data) ||
+        typeof data.user !== "number" ||
+        !("first_name" in data) ||
+        typeof data.first_name !== "string" ||
+        !("last_name" in data) ||
+        typeof data.last_name !== "string" ||
+        !("email" in data) ||
+        typeof data.email !== "string"
+    ) {
+        throw new Error("The profile response is invalid.");
+    }
+
+    return {
+        user: data.user,
+        first_name: data.first_name,
+        last_name: data.last_name,
+        email: data.email,
+    };
+}
+
+>>>>>>> 6a0bcde (authentication finished)
 export async function register_user(
     first_name: string,
     last_name: string,
@@ -67,5 +114,49 @@ export async function register_user(
     }
 
     return data ;
+<<<<<<< HEAD
 
+=======
+}
+
+export async function login_user(username: string, password: string) {
+    await fetch("/api/accounts/csrf/");
+
+    const response = await fetch("/api/accounts/login/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCSRFToken(),
+        },
+        body: JSON.stringify({ username, password }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    return data;
+}
+
+export async function logout_user() {
+    await fetch("/api/accounts/csrf/");
+    
+    const response = await fetch("/api/accounts/logout/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCSRFToken(),
+        },
+    });
+
+    const data = await response.json();
+    
+    if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    return data;
+>>>>>>> 6a0bcde (authentication finished)
 }

@@ -1,11 +1,16 @@
 import { useState, type SubmitEvent } from "react";
+<<<<<<< HEAD
 import { Link } from "react-router-dom";
+=======
+import { Link, useNavigate } from "react-router-dom";
+>>>>>>> 6a0bcde (authentication finished)
 
 import { AuthLayout } from "@/components/auth-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+<<<<<<< HEAD
 export default function Login() {
   const [status, setStatus] = useState("");
 
@@ -13,6 +18,35 @@ export default function Login() {
     event.preventDefault();
     setStatus("Authentication is not connected yet. Please try again later.");
   }
+=======
+import { login_user } from "@/api/accounts";
+
+export default function Login() {
+  const [status, setStatus] = useState("");
+  const navigate = useNavigate();
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const username = String(formData.get("username") ?? "");
+      const password = String(formData.get("password") ?? "");
+
+      setStatus("");
+      try {
+        await login_user(username, password);
+        navigate("/profile", { 
+          replace: true,
+          state: {
+            message: "Login successful."
+          }
+        });
+      } catch (error) {
+        setStatus(
+          error instanceof Error ? error.message : "Login failed.",
+        );
+      }
+    }
+>>>>>>> 6a0bcde (authentication finished)
 
   return (
     <AuthLayout
