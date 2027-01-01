@@ -1,24 +1,13 @@
 from django.db import models
-from datetime import datetime
+from django.contrib.auth.models import AbstractUser
 
 # Create your models here.
 
-class Question(models.Model):
-    question_text = models.CharField(max_length=200)
-                                    # column name
-    pub_date = models.DateTimeField("date published")
-
-    def was_published_recently(self):
-        return self.pub_date >= timezone.now() - datetime.timedelta(days=1)
-
-    def __str__(self):
-        return self.question_text
-
-
-class User(models.Model):
+# id, username, email, password, first_name, last_name, is_staff, is_active, date_joined, last_login, groups, permissions
+class User(AbstractUser):
     # django calculates auto... using timezone.now() separately for each field, which means when they are first created, they technically will have different timestamps of a few microseconds
-    date_created = models.DateTimeField(auto_now_add=True)
-    date_updated = models.DateTimeField(auto_now=True)
+    #date_created = models.DateTimeField(auto_now_add=True)
+    #date_updated = models.DateTimeField(auto_now=True)
 
-    name = models.CharField(max)
+    email = models.EmailField(unique=True)
 
