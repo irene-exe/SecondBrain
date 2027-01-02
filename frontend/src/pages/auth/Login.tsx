@@ -1,24 +1,11 @@
 import { useState, type SubmitEvent } from "react";
-<<<<<<< HEAD
-import { Link } from "react-router-dom";
-=======
 import { Link, useNavigate } from "react-router-dom";
->>>>>>> 6a0bcde (authentication finished)
 
 import { AuthLayout } from "@/components/auth-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-<<<<<<< HEAD
-export default function Login() {
-  const [status, setStatus] = useState("");
-
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("Authentication is not connected yet. Please try again later.");
-  }
-=======
 import { login_user } from "@/api/accounts";
 
 export default function Login() {
@@ -46,7 +33,6 @@ export default function Login() {
         );
       }
     }
->>>>>>> 6a0bcde (authentication finished)
 
   return (
     <AuthLayout

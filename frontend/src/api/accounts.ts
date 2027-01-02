@@ -1,7 +1,5 @@
 // this files communicates with the backend api and handles http requests related to user accounts
 
-<<<<<<< HEAD
-=======
 export type UserProfile = {
     user: number;
     first_name: string;
@@ -9,7 +7,6 @@ export type UserProfile = {
     email: string;
 };
 
->>>>>>> 6a0bcde (authentication finished)
 function getCSRFToken() {
     return document.cookie
         .split("; ")
@@ -46,8 +43,6 @@ export async function fetch_home() {
     return { message: data.message };
 }
 
-<<<<<<< HEAD
-=======
 export async function fetch_profile(): Promise<UserProfile> {
     const response = await fetch("/api/accounts/profile/");
 
@@ -82,7 +77,6 @@ export async function fetch_profile(): Promise<UserProfile> {
     };
 }
 
->>>>>>> 6a0bcde (authentication finished)
 export async function register_user(
     first_name: string,
     last_name: string,
@@ -114,9 +108,6 @@ export async function register_user(
     }
 
     return data ;
-<<<<<<< HEAD
-
-=======
 }
 
 export async function login_user(username: string, password: string) {
@@ -158,5 +149,4 @@ export async function logout_user() {
     }
 
     return data;
->>>>>>> 6a0bcde (authentication finished)
 }
